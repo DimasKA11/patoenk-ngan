@@ -212,16 +212,4 @@ Nama folder menentukan alamatnya. `[id]` berarti bagian itu berubah-ubah. Warna,
 | Zod | Aturan input ditulis sekali, dipakai di browser dan server |
 | Vitest | Menjalankan test TypeScript tanpa banyak pengaturan |
 
-## Mau mengubah sesuatu?
-
-| Yang diubah | Buka |
-|---|---|
-| Rumus pembagian | `src/lib/split.ts`, lalu test-nya |
-| Rumus utang | `src/lib/settle.ts`, lalu test-nya |
-| Pesan error atau batas input | `src/lib/validation.ts` |
-| Pesan WhatsApp | `src/lib/share-text.ts` |
-| Warna dan animasi | `src/app/globals.css` |
-| Isi formulir pengeluaran | `src/components/expense-form.tsx`, dan `readExpenseForm` kalau ada kolom baru |
-| Kolom database | `src/db/schema.ts`, lalu `npm run db:generate` |
-
-Setelah mengubah apa pun, jalankan `npm test` dan `npm run typecheck`.
+Mau mengubah atau menambah sesuatu? Lanjut ke [Panduan mengembangkan](mengembangkan.md).

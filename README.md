@@ -19,21 +19,40 @@ Belum ada login. Siapa pun yang punya link grup bisa melihat dan mengubah isinya
 |---|---|
 | <img src="docs/home.png" alt="Halaman utama dengan contoh struk" width="560"> | <img src="docs/phone.png" alt="Formulir dengan harga pesanan tiap orang" width="220"> |
 
+## Cara pakai
+
+1. **Buat grup.** Isi nama grup dan anggotanya, satu nama per baris, minimal 2 orang.
+2. **Bagikan link-nya** lewat tombol "Kirim ke WhatsApp" atau "Salin link", supaya teman bisa ikut mencatat.
+3. **Catat pengeluaran.** Isi untuk apa, totalnya, dan siapa yang bayar, lalu pilih cara membagi:
+   - **Bagi rata:** hilangkan centang orang yang tidak ikut.
+   - **Sesuai pesanan:** isi harga pesanan tiap orang, dan kosongkan yang tidak ikut. Untuk total, isi yang benar-benar dibayar, termasuk pajak, ongkir, atau diskon.
+4. **Lihat "Siapa bayar ke siapa".** Hasilnya berubah sendiri tiap ada pengeluaran baru.
+5. **Tekan "Tandai lunas"** setelah uangnya dikirim. Aplikasi ini cuma mencatat, jadi transfernya tetap dilakukan sendiri. Kalau salah tekan, pilih "Batalkan" di bagian "Sudah dibayar".
+
+Simpan link grupnya, karena itu satu-satunya jalan masuk. Halaman utama juga mengingat grup yang pernah dibuka, tapi cuma di browser yang sama.
+
 ## Teknologi
 
-| Bagian | Yang dipakai |
-|---|---|
-| Web dan backend | Next.js (App Router, Server Actions), React, TypeScript |
-| Database | PostgreSQL lewat Drizzle ORM. Di laptop memakai PGlite, yaitu Postgres yang jalan di dalam Node.js |
-| Pemeriksaan input | Zod |
-| Tampilan | Tailwind CSS |
-| Test | Vitest |
+| Bagian | Yang dipakai | Untuk apa |
+|---|---|---|
+| Bahasa | TypeScript 5 | Seluruh kode, dari tampilan sampai database |
+| Web dan backend | Next.js 16, React 19 | Halaman dibuat di server, dan formulir dikirim lewat Server Actions |
+| Tampilan | Tailwind CSS 4 | Warna, tata letak, dan animasi |
+| Database | PostgreSQL | Menyimpan grup, pengeluaran, dan pembayaran |
+| Database di laptop | PGlite | Postgres yang jalan di dalam Node.js, jadi tidak perlu dipasang |
+| Query dan migrasi | Drizzle ORM | Query yang tipenya ikut diperiksa |
+| Pemeriksaan input | Zod 4 | Satu aturan untuk browser dan server |
+| Test dan kualitas kode | Vitest, ESLint | Menguji hitungan dan query, dan mencari kesalahan umum |
 
-## Menjalankan
+Alasan memilih tiap alat ada di [docs/kode.md](docs/kode.md#kenapa-memakai-alat-ini).
 
-Perlu Node.js 24. Database lokal sudah ikut terpasang, jadi tidak perlu memasang PostgreSQL atau Docker.
+## Menjalankan di laptop
+
+Perlu Git dan Node.js 24. Database lokal sudah ikut terpasang, jadi tidak perlu memasang PostgreSQL atau Docker.
 
 ```sh
+git clone https://github.com/DimasKA11/patoenk-ngan.git
+cd patoenk-ngan
 npm install
 npm run dev
 ```
@@ -99,9 +118,12 @@ src/lib/         perhitungan dan pemeriksaan input
 drizzle/         migrasi database
 ```
 
-Penjelasan tiap fungsi, alurnya, dan alasannya ada di [docs/kode.md](docs/kode.md).
+## Mengembangkan
 
-Test ada di sebelah file yang dites, misalnya `settle.test.ts`. Test database memakai PGlite di memori, jadi tidak menyentuh data asli.
+| Dokumen | Isi |
+|---|---|
+| [docs/mengembangkan.md](docs/mengembangkan.md) | Cara mulai, contoh menambah fitur dari awal sampai akhir, migrasi, test, dan masalah yang sering muncul |
+| [docs/kode.md](docs/kode.md) | Tiap fungsi buat apa, dipanggil dari mana, dan kenapa dibuat begitu |
 
 ## Online
 
