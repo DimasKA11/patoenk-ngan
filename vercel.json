@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npx drizzle-kit migrate && npm run build",
+  "regions": ["sin1"]
+}
