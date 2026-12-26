@@ -113,4 +113,3 @@ npx vitest run src/lib/split.test.ts
 - **Login.** Siapa pun yang punya link bisa mengubah grup. Paket `better-auth` sudah terpasang untuk ini, tapi belum dipakai di kode.
 - **Mengganti nama grup atau anggota,** dan menghapusnya.
 - **Menghapus grup lama otomatis.** Untuk sekarang jumlahnya dibatasi di `validation.ts`.
-- **Versi online.** Pengaturannya sudah disiapkan tapi belum pernah dicoba, lihat [README](../README.md#online).

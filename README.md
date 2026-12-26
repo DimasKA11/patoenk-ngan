@@ -2,6 +2,8 @@
 
 Aplikasi web untuk mencatat pengeluaran bareng dan melihat siapa bayar ke siapa. Cocok untuk liburan, makan bareng, atau patungan kos.
 
+**Coba langsung:** <https://patoenk-ngan.vercel.app>
+
 ![Halaman grup: utang, daftar pengeluaran, dan formulir](docs/group.png)
 
 ## Fitur
@@ -127,6 +129,6 @@ drizzle/         migrasi database
 
 ## Online
 
-Disiapkan untuk Vercel dan Neon, tapi belum dipasang.
+Aplikasinya jalan di Vercel, dan databasenya di Neon, keduanya paket gratis. Tiap push ke `main` otomatis memperbarui versi online.
 
 Kalau `DATABASE_URL` diisi, aplikasi memakai database Postgres itu, bukan database lokal. Isi di pengaturan Vercel, jangan di kode. Jangan taruh juga di `.env` laptop, supaya percobaan di laptop tidak masuk ke data online. Tabel online diperbarui otomatis tiap kali deploy, lihat [`vercel.json`](vercel.json).
