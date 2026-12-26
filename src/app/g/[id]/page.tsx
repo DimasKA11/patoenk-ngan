@@ -20,6 +20,7 @@ import { rupiah } from "@/lib/rupiah";
 // Groups are private links, so keep them out of search engines.
 export const metadata: Metadata = { robots: { index: false } };
 
+/** The page /g/<link>: debts, expenses, payments and members of one group. */
 export default async function GroupPage({ params }: PageProps<"/g/[id]">) {
   const { id } = await params;
   const group = await getGroup(id);
@@ -32,6 +33,7 @@ export default async function GroupPage({ params }: PageProps<"/g/[id]">) {
   const names = new Map(group.members.map((item) => [item.id, item.name]));
   const total = group.expenses.reduce((sum, item) => sum + item.amount, 0);
 
+  /** The colored circle and name of a member. */
   function person(memberId: string) {
     const index = group!.members.findIndex((item) => item.id === memberId);
     const { name } = group!.members[index];
@@ -98,7 +100,9 @@ export default async function GroupPage({ params }: PageProps<"/g/[id]">) {
               <li key={`${transfer.from}-${transfer.to}`} className="py-4">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   {person(transfer.from)}
-                  <span aria-hidden>→</span>
+                  <span aria-hidden className="arrow">
+                    →
+                  </span>
                   <span className="sr-only">bayar ke</span>
                   {person(transfer.to)}
                 </p>
@@ -163,7 +167,10 @@ export default async function GroupPage({ params }: PageProps<"/g/[id]">) {
                     </Link>
                     <ActionForm
                       action={removeExpense.bind(null, group.id, expense.id)}
-                      confirmText={`Hapus "${expense.description}"?`}
+                      confirm={{
+                        question: `Yakin mau hapus "${expense.description}"?`,
+                        yes: "Ya, hapus",
+                      }}
                     >
                       <button className="text-button">Hapus</button>
                     </ActionForm>
@@ -197,7 +204,10 @@ export default async function GroupPage({ params }: PageProps<"/g/[id]">) {
                     <span className="stamp text-sm">LUNAS</span>
                     <ActionForm
                       action={undoPayment.bind(null, group.id, payment.id)}
-                      confirmText="Batalkan tanda lunas ini?"
+                      confirm={{
+                        question: "Yakin mau batalkan tanda lunas ini?",
+                        yes: "Ya, batalkan",
+                      }}
                     >
                       <button className="text-button mt-1">Batalkan</button>
                     </ActionForm>

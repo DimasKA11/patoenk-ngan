@@ -1,13 +1,13 @@
 "use client";
 
 import { unstable_rethrow } from "next/navigation";
-import { useState, useTransition, type SubmitEvent } from "react";
+import { useId, useRef, useState, useTransition, type SubmitEvent } from "react";
 
 type Props = {
   /** Returns an error message, or undefined when it worked. */
   action: (form: FormData) => Promise<string | undefined>;
-  /** Asked before the form is sent, for actions that delete something. */
-  confirmText?: string;
+  /** Asked in a popup before the form is sent, for example to delete. */
+  confirm?: { question: string; yes: string };
   className?: string;
   children: React.ReactNode;
 };
@@ -15,18 +15,24 @@ type Props = {
 /** A form that shows errors and keeps what was typed when saving fails. */
 export function ActionForm({
   action,
-  confirmText,
+  confirm,
   className,
   children,
 }: Props) {
   const [error, setError] = useState<string>();
   const [pending, startTransition] = useTransition();
+  const popup = useRef<HTMLDialogElement>(null);
+  const questionId = useId();
 
+  /** Runs when the button in the form is clicked. Asks first if needed. */
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (confirmText && !confirm(confirmText)) return;
+    if (confirm) popup.current!.showModal();
+    else send(event.currentTarget);
+  }
 
-    const form = event.currentTarget;
+  /** Sends the form to the server and shows the error, if there is one. */
+  function send(form: HTMLFormElement) {
     const data = new FormData(form);
     startTransition(async () => {
       try {
@@ -51,6 +57,38 @@ export function ActionForm({
         <p role="alert" className="mt-2 text-sm text-red-700">
           {error}
         </p>
+      )}
+      {confirm && (
+        <dialog
+          ref={popup}
+          aria-labelledby={questionId}
+          // A click outside the popup closes it too.
+          closedby="any"
+          className="receipt popup"
+        >
+          <p id={questionId} className="text-lg font-bold">
+            {confirm.question}
+          </p>
+          <div className="mt-6 flex justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => popup.current!.close()}
+              className="button"
+            >
+              Tidak
+            </button>
+            <button
+              type="button"
+              onClick={(event) => {
+                popup.current!.close();
+                send(event.currentTarget.form!);
+              }}
+              className="stamp-button"
+            >
+              {confirm.yes}
+            </button>
+          </div>
+        </dialog>
       )}
     </form>
   );

@@ -20,6 +20,7 @@ type Props = {
 // The preview only needs these two fields to be filled in correctly.
 const previewInput = expenseInput.pick({ amount: true, shares: true });
 
+/** The form to add an expense, or to edit one when expense is given. */
 export function ExpenseForm({ action, members, expense }: Props) {
   const [form, setForm] = useState<FormData>();
   // In an equal split every weight is 1.

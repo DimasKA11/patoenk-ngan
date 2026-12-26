@@ -113,6 +113,7 @@ async function lockGroup(tx: Pick<typeof db, "select">, groupId: string) {
   await tx.select().from(groups).where(eq(groups.id, groupId)).for("update");
 }
 
+/** Adds a member. Returns "saved", "duplicate" or "full". */
 export async function insertMember(groupId: string, name: string) {
   return db.transaction(async (tx) => {
     await lockGroup(tx, groupId);
@@ -130,7 +131,7 @@ export async function insertMember(groupId: string, name: string) {
 
 /**
  * Adds an expense, or replaces an existing one when expenseId is given.
- * Returns "missing" if that expense no longer exists.
+ * Returns "saved", "full", or "missing" if that expense no longer exists.
  */
 export async function saveExpense(
   groupId: string,
@@ -179,6 +180,7 @@ export async function saveExpense(
   });
 }
 
+/** Deletes an expense. The database deletes its shares along with it. */
 export async function deleteExpense(groupId: string, expenseId: string) {
   await db
     .delete(expenses)
@@ -203,6 +205,7 @@ export async function insertPayment(groupId: string, transfer: Transfer) {
   });
 }
 
+/** Deletes a payment, so the debt counts again. */
 export async function deletePayment(groupId: string, paymentId: string) {
   await db
     .delete(payments)

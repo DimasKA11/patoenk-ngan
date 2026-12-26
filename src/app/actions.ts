@@ -16,6 +16,7 @@ import {
 
 // Every action returns an error message to show, or undefined when it worked.
 
+/** Saves a new group and opens its page. */
 export async function createGroup(form: FormData) {
   const input = groupInput.safeParse({
     name: form.get("name"),
@@ -28,6 +29,7 @@ export async function createGroup(form: FormData) {
   redirect(groupPath(id));
 }
 
+/** Adds one person to a group. */
 export async function addMember(groupId: string, form: FormData) {
   const name = memberName.safeParse(form.get("name"));
   if (!name.success) return name.error.issues[0].message;
@@ -38,6 +40,7 @@ export async function addMember(groupId: string, form: FormData) {
   revalidatePath(groupPath(groupId));
 }
 
+/** Saves a new expense. */
 export async function addExpense(groupId: string, form: FormData) {
   const input = expenseInput.safeParse(readExpenseForm(form));
   if (!input.success) return input.error.issues[0].message;
@@ -49,6 +52,7 @@ export async function addExpense(groupId: string, form: FormData) {
   revalidatePath(groupPath(groupId));
 }
 
+/** Saves the changes to an expense and goes back to the group. */
 export async function editExpense(
   groupId: string,
   expenseId: string,
@@ -63,6 +67,7 @@ export async function editExpense(
   redirect(groupPath(groupId));
 }
 
+/** Deletes an expense. */
 export async function removeExpense(
   groupId: string,
   expenseId: string,
@@ -71,12 +76,14 @@ export async function removeExpense(
   revalidatePath(groupPath(groupId));
 }
 
+/** Records that a debt was paid. */
 export async function markPaid(groupId: string, transfer: Transfer) {
   const saved = await queries.insertPayment(groupId, transfer);
   revalidatePath(groupPath(groupId));
   if (!saved) return "Datanya sudah berubah. Cek lagi daftarnya.";
 }
 
+/** Takes back a "paid" mark, so the debt returns. */
 export async function undoPayment(
   groupId: string,
   paymentId: string,

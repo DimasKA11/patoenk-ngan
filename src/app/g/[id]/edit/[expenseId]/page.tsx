@@ -8,6 +8,7 @@ import { groupPath } from "@/lib/group-link";
 
 export const metadata: Metadata = { robots: { index: false } };
 
+/** The page /g/<link>/edit/<expense id>: the expense form, already filled in. */
 export default async function EditExpensePage({
   params,
 }: PageProps<"/g/[id]/edit/[expenseId]">) {

@@ -56,6 +56,7 @@ export function ExampleReceipt() {
   );
 }
 
+/** One line of the receipt: a name on the left, an amount on the right. */
 function Row({ label, children }: { label: string; children: string }) {
   return (
     <li className="flex justify-between gap-4">

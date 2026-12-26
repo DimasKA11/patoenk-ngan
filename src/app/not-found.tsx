@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+/** Shown for a wrong link, or a group that does not exist. */
 export default function NotFound() {
   return (
     <main className="mx-auto max-w-md px-4 py-12">

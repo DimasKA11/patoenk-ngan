@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 // Colors the browser bar on phones like the page background.
 export const viewport: Viewport = { themeColor: "#0b5e57" };
 
+/** Wraps every page: sets the language and the fonts. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={`${jakarta.variable} ${dmMono.variable}`}>

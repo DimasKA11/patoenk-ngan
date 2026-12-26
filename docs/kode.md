@@ -177,7 +177,7 @@ Setelah file ini diubah, jalankan `npm run db:generate`, lalu nyalakan ulang ser
 
 | Komponen | Buat apa | Dipakai di |
 |---|---|---|
-| `ActionForm` | Mengirim formulir, menampilkan error, mencegah klik dobel, dan bertanya dulu sebelum menghapus | Semua formulir dan tombol simpan |
+| `ActionForm` | Mengirim formulir, menampilkan error, mencegah klik dobel, dan bertanya lewat pop up sebelum menghapus | Semua formulir dan tombol simpan |
 | `ExpenseForm` | Formulir pengeluaran, untuk menambah dan mengedit | Halaman grup dan halaman edit |
 | `Preview` | Menampilkan bagian tiap orang sebelum disimpan | `ExpenseForm` |
 | `ShareButtons` | Tombol WhatsApp dan salin link | Halaman grup |
@@ -187,6 +187,7 @@ Setelah file ini diubah, jalankan `npm run db:generate`, lalu nyalakan ulang ser
 | `Avatar` | Lingkaran berwarna dengan huruf pertama nama | Halaman grup |
 
 - **Kenapa `ActionForm` memakai `onSubmit`, bukan `<form action>`?** React mengosongkan formulir setelah `action` selesai, termasuk saat hasilnya pesan error. Dengan `onSubmit`, isian baru dikosongkan kalau berhasil.
+- **Kenapa pop up-nya memakai `<dialog>`?** Itu bawaan browser, jadi tombol Esc, urutan Tab, dan latar gelapnya sudah diurus tanpa library tambahan.
 - **Kenapa ada `unstable_rethrow`?** `redirect()` bekerja dengan melempar error khusus. Error itu harus diteruskan ke Next.js, bukan dianggap gagal menyimpan.
 - **Kenapa `"use client"` cuma di beberapa file?** Cuma yang butuh klik, ketikan, atau penyimpanan browser yang dikirim sebagai JavaScript. Sisanya dibuat di server.
 - **Kenapa `useSyncExternalStore` di `RecentGroups`?** Daftarnya ada di `localStorage`, dan server tidak punya itu. Hook ini memakai daftar kosong di server, lalu membaca yang asli di browser.

@@ -4,6 +4,7 @@ import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
 
 type Database = PgDatabase<PgQueryResultHKT>;
 
+/** Picks the database: Postgres online, PGlite on a laptop. */
 function connect(): Database {
   // Online: a real Postgres database, such as Neon.
   if (process.env.DATABASE_URL) {

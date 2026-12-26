@@ -8,6 +8,7 @@ import { addGroup, parseGroups, type RecentGroup } from "@/lib/recent-groups";
 // The list stays in this browser, so the server never knows who opened what.
 const KEY = "recent-groups";
 
+/** The saved list as text, or null if there is none. */
 function read() {
   try {
     return localStorage.getItem(KEY);
@@ -17,6 +18,7 @@ function read() {
   }
 }
 
+/** Tells React when another tab changes the list. */
 function subscribe(onChange: () => void) {
   window.addEventListener("storage", onChange);
   return () => window.removeEventListener("storage", onChange);
@@ -35,6 +37,7 @@ export function RememberGroup({ id, name }: RecentGroup) {
   return null;
 }
 
+/** Links to the groups that were opened before in this browser. */
 export function RecentGroups() {
   const groups = parseGroups(useSyncExternalStore(subscribe, read, () => null));
   if (groups.length === 0) return null;

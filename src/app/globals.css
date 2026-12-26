@@ -29,6 +29,29 @@
   }
 }
 
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+@keyframes nudge {
+  50% {
+    translate: 6px;
+  }
+}
+
 /* The fonts are loaded in layout.tsx. */
 @theme inline {
   --font-sans: var(--font-jakarta);
@@ -62,6 +85,17 @@
   .receipt-rows {
     @apply divide-y divide-dashed divide-gray-300;
   }
+  /* A dialog that asks "are you sure?". */
+  .popup {
+    @apply m-auto w-[calc(100%-2rem)] max-w-sm text-left text-base text-ink backdrop:bg-ink/70;
+  }
+  /* A row fades while it is being deleted or marked as paid. */
+  .receipt-rows > li {
+    @apply transition-opacity has-[fieldset:disabled]:opacity-40;
+  }
+  .arrow {
+    @apply inline-block;
+  }
   .stamp {
     @apply inline-block -rotate-6 rounded-md border-2 border-stamp px-2 font-mono font-medium tracking-widest text-stamp;
   }
@@ -83,6 +117,26 @@
     /* In small steps, like paper coming out of a receipt printer. */
     .receipt {
       animation: print 0.7s steps(14) backwards;
+    }
+    /* The receipts on a page come out one after another. */
+    section.receipt:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+    section.receipt:nth-child(n + 3) {
+      animation-delay: 0.2s;
+    }
+    .popup {
+      animation: pop 0.25s cubic-bezier(0.3, 1.6, 0.6, 1);
+    }
+    .popup::backdrop {
+      animation: fade 0.25s;
+    }
+    .receipt-rows > li {
+      animation: slide-in 0.4s ease-out;
+    }
+    /* Three times, not forever: endless animations keep the CPU busy. */
+    .arrow {
+      animation: nudge 0.6s ease-in-out 0.9s 3;
     }
     .stamp {
       animation: stamp 0.3s cubic-bezier(0.3, 1.6, 0.6, 1) backwards;

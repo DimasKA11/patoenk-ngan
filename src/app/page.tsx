@@ -3,6 +3,7 @@ import { ExampleReceipt } from "@/components/example-receipt";
 import { RecentGroups } from "@/components/recent-groups";
 import { createGroup } from "./actions";
 
+/** The home page: opened groups, the form for a new group, and an example. */
 export default function Home() {
   return (
     <main className="mx-auto max-w-md px-4 py-12 wrap-anywhere lg:grid lg:max-w-5xl lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-12 lg:py-24">
