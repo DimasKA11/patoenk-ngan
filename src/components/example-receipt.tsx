@@ -17,7 +17,7 @@ const debts = settle(
 /** Shows new visitors what the app does. Uses the real calculation. */
 export function ExampleReceipt() {
   return (
-    <section className="receipt mx-auto max-w-sm -rotate-2 text-sm transition-[rotate] duration-300 motion-safe:hover:rotate-0">
+    <section className="receipt mx-auto max-w-sm -rotate-2 text-sm transition-[rotate] duration-300 hover:rotate-0">
       <h2 className="receipt-title">Contoh: makan malam bertiga</h2>
       <ul className="mt-3 space-y-1">
         {orders.map((order) => (
@@ -43,7 +43,7 @@ export function ExampleReceipt() {
               {debt.from} bayar ke {debt.to}
               {/* The first one is shown as paid, stamped after printing. */}
               {index === 0 && (
-                <span className="stamp text-xs [animation-delay:1s]">LUNAS</span>
+                <span className="stamp text-xs [animation-delay:1.4s]">LUNAS</span>
               )}
             </span>
             <span className="shrink-0 font-mono text-base font-medium">

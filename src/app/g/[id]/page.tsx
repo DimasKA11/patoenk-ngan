@@ -10,6 +10,7 @@ import {
 } from "@/app/actions";
 import { ActionForm } from "@/components/action-form";
 import { Avatar } from "@/components/avatar";
+import { BackLink } from "@/components/back-link";
 import { ExpenseForm } from "@/components/expense-form";
 import { RememberGroup } from "@/components/recent-groups";
 import { ShareButtons } from "@/components/share-buttons";
@@ -50,13 +51,9 @@ export default async function GroupPage({ params }: PageProps<"/g/[id]">) {
       <RememberGroup id={group.id} name={group.name} />
       <header className="text-white lg:flex lg:items-end lg:justify-between lg:gap-10">
         <div>
-          <Link
-            href="/"
-            className="font-semibold text-sun underline-offset-4 hover:underline focus-visible:outline-sun"
-          >
-            Patoenk-ngan
-          </Link>
-          <h1 className="mt-2 text-4xl font-extrabold tracking-tight">
+          <BackLink href="/" />
+          <p className="mt-5 font-semibold text-sun">Patoenk-ngan</p>
+          <h1 className="mt-1 text-4xl font-extrabold tracking-tight">
             {group.name}
           </h1>
           <p className="mt-3 max-w-md text-sm text-white/85">

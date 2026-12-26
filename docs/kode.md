@@ -180,6 +180,7 @@ Setelah file ini diubah, jalankan `npm run db:generate`, lalu nyalakan ulang ser
 | `ActionForm` | Mengirim formulir, menampilkan error, mencegah klik dobel, dan bertanya lewat pop up sebelum menghapus | Semua formulir dan tombol simpan |
 | `ExpenseForm` | Formulir pengeluaran, untuk menambah dan mengedit | Halaman grup dan halaman edit |
 | `Preview` | Menampilkan bagian tiap orang sebelum disimpan | `ExpenseForm` |
+| `BackLink` | Tombol "Kembali" di atas halaman | Halaman grup dan halaman edit |
 | `ShareButtons` | Tombol WhatsApp dan salin link | Halaman grup |
 | `RememberGroup` | Mencatat grup yang dibuka ke browser. Tidak menampilkan apa-apa | Halaman grup |
 | `RecentGroups` | Daftar grup yang pernah dibuka | Halaman utama |

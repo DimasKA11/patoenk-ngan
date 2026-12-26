@@ -106,7 +106,6 @@ npx vitest run src/lib/split.test.ts
 |---|---|
 | Muncul `Failed query` setelah mengubah `schema.ts` | Jalankan `npm run db:generate`, lalu nyalakan ulang server |
 | Database lokal gagal dibuka | Pastikan cuma ada satu server yang jalan. PGlite cuma boleh dibuka satu program |
-| Animasi tidak muncul | Nyalakan efek animasi di pengaturan Windows. Aplikasi mengikuti pengaturan itu |
 
 ## Yang belum ada
 

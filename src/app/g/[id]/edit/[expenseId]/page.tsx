@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { editExpense } from "@/app/actions";
+import { BackLink } from "@/components/back-link";
 import { ExpenseForm } from "@/components/expense-form";
 import { getGroup } from "@/db/queries";
 import { groupPath } from "@/lib/group-link";
@@ -19,7 +20,8 @@ export default async function EditExpensePage({
 
   return (
     <main className="mx-auto max-w-md px-4 py-8 wrap-anywhere">
-      <p className="font-semibold text-sun">{group.name}</p>
+      <BackLink href={groupPath(group.id)} />
+      <p className="mt-5 font-semibold text-sun">{group.name}</p>
       <section className="receipt mt-4">
         <h1 className="receipt-title">Edit pengeluaran</h1>
         <ExpenseForm

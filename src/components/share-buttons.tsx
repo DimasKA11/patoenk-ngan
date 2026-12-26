@@ -30,13 +30,13 @@ export function ShareButtons({ summary }: Props) {
       <div className="flex flex-wrap gap-3">
         <button
           onClick={openWhatsApp}
-          className="cursor-pointer rounded-lg bg-sun px-4 py-2.5 font-semibold text-ink transition hover:bg-white motion-safe:active:scale-95 focus-visible:outline-white"
+          className="cursor-pointer rounded-lg bg-sun px-4 py-2.5 font-semibold text-ink transition hover:bg-white active:scale-95 focus-visible:outline-white"
         >
           Kirim ke WhatsApp
         </button>
         <button
           onClick={copyLink}
-          className="cursor-pointer rounded-lg border-2 border-white/70 px-4 py-2 font-semibold transition hover:bg-white motion-safe:active:scale-95 hover:text-ink focus-visible:outline-white"
+          className="cursor-pointer rounded-lg border-2 border-white/70 px-4 py-2 font-semibold transition hover:bg-white active:scale-95 hover:text-ink focus-visible:outline-white"
         >
           Salin link
         </button>
