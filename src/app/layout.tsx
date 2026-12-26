@@ -14,7 +14,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Patoenkngan",
+  title: "Patoenk-ngan",
   description: "Catat pengeluaran bareng dan lihat siapa bayar ke siapa.",
 };
 

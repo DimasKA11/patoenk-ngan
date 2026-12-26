@@ -1,4 +1,4 @@
-# Patoenkngan
+# Patoenk-ngan
 
 Aplikasi web untuk mencatat pengeluaran bareng dan melihat siapa bayar ke siapa. Cocok untuk liburan, makan bareng, atau patungan kos.
 

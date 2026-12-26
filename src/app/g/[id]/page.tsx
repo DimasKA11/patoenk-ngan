@@ -47,7 +47,7 @@ export default async function GroupPage({ params }: PageProps<"/g/[id]">) {
             href="/"
             className="font-semibold text-sun underline-offset-4 hover:underline focus-visible:outline-sun"
           >
-            Patoenkngan
+            Patoenk-ngan
           </Link>
           <h1 className="mt-2 text-4xl font-extrabold tracking-tight">
             {group.name}

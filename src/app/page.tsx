@@ -7,8 +7,8 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-md px-4 py-12 wrap-anywhere lg:grid lg:max-w-5xl lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-12 lg:py-24">
       <div>
-        <h1 className="text-5xl font-extrabold tracking-tight text-white lg:text-7xl">
-          Patoenkngan
+        <h1 className="text-5xl font-extrabold tracking-tight text-white lg:text-6xl">
+          Patoenk-ngan
         </h1>
         <p className="mt-3 text-lg text-white lg:mt-5 lg:text-2xl">
           Catat pengeluaran bareng dan lihat{" "}
