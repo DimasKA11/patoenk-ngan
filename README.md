@@ -107,7 +107,7 @@ Utang tidak disimpan, tapi selalu dihitung dari `expenses` dan `payments`. Jadi 
 - **Uang selalu bilangan bulat rupiah**, tanpa desimal. Sisa pembagian diberikan ke anggota pertama: 100 dibagi 3 menjadi 34, 33, 33, jadi totalnya selalu pas.
 - **Klik dobel "Tandai lunas" tidak tercatat dua kali.** Grup dikunci dulu di database, lalu utangnya dicek ulang sebelum disimpan.
 - **Data dari browser tidak langsung dipercaya.** Input diperiksa dengan Zod, dan pembayar harus benar-benar anggota grup itu.
-- **Link grup memakai UUID acak**, jadi tidak bisa ditebak dengan mengganti angka di alamat.
+- **Link grup pendek tapi tetap susah ditebak:** 12 huruf dan angka pertama dari ID acaknya, atau sekitar 281 triliun kemungkinan.
 - **Ada batas supaya database gratis tidak penuh:** 100 grup baru per 24 jam, dan tiap grup maksimal 50 anggota dan 500 pengeluaran.
 
 ## Susunan kode

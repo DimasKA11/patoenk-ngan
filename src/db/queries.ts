@@ -1,5 +1,5 @@
-import { and, asc, desc, eq, gt, inArray, sql } from "drizzle-orm";
-import { z } from "zod";
+import { and, asc, between, desc, eq, gt, inArray, sql } from "drizzle-orm";
+import { idRange } from "../lib/group-link";
 import { settle, type Transfer } from "../lib/settle";
 import { split } from "../lib/split";
 import {
@@ -12,20 +12,25 @@ import {
 import { db } from "./client";
 import { expenses, expenseShares, groups, members, payments } from "./schema";
 
-/** Everything the group page shows, or undefined if the group does not exist. */
+/**
+ * Everything the group page shows, or undefined if the group does not exist.
+ * Accepts the code from the link or the whole id.
+ */
 export async function getGroup(
-  groupId: string,
+  link: string,
   // Inside a transaction, pass the transaction here instead of db.
   connection: Pick<typeof db, "select"> = db,
 ) {
   // Postgres refuses text that is not a valid id, so check it first.
-  if (!z.uuid().safeParse(groupId).success) return undefined;
+  const range = idRange(link);
+  if (!range) return undefined;
 
   const [group] = await connection
     .select()
     .from(groups)
-    .where(eq(groups.id, groupId));
+    .where(between(groups.id, range[0], range[1]));
   if (!group) return undefined;
+  const groupId = group.id;
 
   // One by one, because a transaction can only run one query at a time.
   const memberRows = await connection

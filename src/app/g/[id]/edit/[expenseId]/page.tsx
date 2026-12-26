@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { editExpense } from "@/app/actions";
 import { ExpenseForm } from "@/components/expense-form";
 import { getGroup } from "@/db/queries";
+import { groupPath } from "@/lib/group-link";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -31,7 +32,7 @@ export default async function EditExpensePage({
           }}
         />
         <p className="mt-3 text-center">
-          <Link href={`/g/${group.id}`} className="text-button">
+          <Link href={groupPath(group.id)} className="text-button">
             Batal
           </Link>
         </p>

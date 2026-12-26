@@ -2,6 +2,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { drizzle, type PgliteDatabase } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeAll, expect, test, vi } from "vitest";
+import { groupPath } from "../lib/group-link";
 import {
   MAX_EXPENSES,
   MAX_MEMBERS,
@@ -231,9 +232,16 @@ test("stops new groups at the daily limit", async () => {
   expect(await insertGroup(input)).toBeDefined();
 });
 
+test("finds a group by its short link", async () => {
+  const { id } = await createGroup();
+  await createGroup();
+  expect((await getGroup(groupPath(id).slice("/g/".length)))?.id).toBe(id);
+});
+
 test("returns undefined for an unknown group", async () => {
   expect(
     await getGroup("00000000-0000-4000-8000-000000000000"),
   ).toBeUndefined();
+  expect(await getGroup("000000000000")).toBeUndefined();
   expect(await getGroup("salah")).toBeUndefined();
 });

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   addExpense,
   addMember,
@@ -14,6 +14,7 @@ import { ExpenseForm } from "@/components/expense-form";
 import { RememberGroup } from "@/components/recent-groups";
 import { ShareButtons } from "@/components/share-buttons";
 import { getGroup } from "@/db/queries";
+import { groupPath } from "@/lib/group-link";
 import { rupiah } from "@/lib/rupiah";
 
 // Groups are private links, so keep them out of search engines.
@@ -23,6 +24,10 @@ export default async function GroupPage({ params }: PageProps<"/g/[id]">) {
   const { id } = await params;
   const group = await getGroup(id);
   if (!group) notFound();
+
+  // Old, long links move on to the short one.
+  const path = groupPath(group.id);
+  if (path !== `/g/${id}`) redirect(path);
 
   const names = new Map(group.members.map((item) => [item.id, item.name]));
   const total = group.expenses.reduce((sum, item) => sum + item.amount, 0);
@@ -151,7 +156,7 @@ export default async function GroupPage({ params }: PageProps<"/g/[id]">) {
                   </ul>
                   <div className="mt-2 flex gap-5">
                     <Link
-                      href={`/g/${group.id}/edit/${expense.id}`}
+                      href={`${path}/edit/${expense.id}`}
                       className="text-button"
                     >
                       Edit

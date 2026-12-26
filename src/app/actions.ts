@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as queries from "@/db/queries";
+import { groupPath } from "@/lib/group-link";
 import type { Transfer } from "@/lib/settle";
 import {
   expenseInput,
@@ -24,7 +25,7 @@ export async function createGroup(form: FormData) {
 
   const id = await queries.insertGroup(input.data);
   if (!id) return "Hari ini sudah terlalu banyak grup baru. Coba lagi besok.";
-  redirect(`/g/${id}`);
+  redirect(groupPath(id));
 }
 
 export async function addMember(groupId: string, form: FormData) {
@@ -34,7 +35,7 @@ export async function addMember(groupId: string, form: FormData) {
   const result = await queries.insertMember(groupId, name.data);
   if (result === "duplicate") return "Nama itu sudah ada di grup";
   if (result === "full") return `Satu grup maksimal ${MAX_MEMBERS} orang`;
-  revalidatePath(`/g/${groupId}`);
+  revalidatePath(groupPath(groupId));
 }
 
 export async function addExpense(groupId: string, form: FormData) {
@@ -45,7 +46,7 @@ export async function addExpense(groupId: string, form: FormData) {
   if (result === "full") {
     return `Satu grup maksimal ${MAX_EXPENSES} pengeluaran`;
   }
-  revalidatePath(`/g/${groupId}`);
+  revalidatePath(groupPath(groupId));
 }
 
 export async function editExpense(
@@ -58,8 +59,8 @@ export async function editExpense(
 
   const result = await queries.saveExpense(groupId, input.data, expenseId);
   if (result === "missing") return "Pengeluaran ini sudah dihapus";
-  revalidatePath(`/g/${groupId}`);
-  redirect(`/g/${groupId}`);
+  revalidatePath(groupPath(groupId));
+  redirect(groupPath(groupId));
 }
 
 export async function removeExpense(
@@ -67,12 +68,12 @@ export async function removeExpense(
   expenseId: string,
 ): Promise<undefined> {
   await queries.deleteExpense(groupId, expenseId);
-  revalidatePath(`/g/${groupId}`);
+  revalidatePath(groupPath(groupId));
 }
 
 export async function markPaid(groupId: string, transfer: Transfer) {
   const saved = await queries.insertPayment(groupId, transfer);
-  revalidatePath(`/g/${groupId}`);
+  revalidatePath(groupPath(groupId));
   if (!saved) return "Datanya sudah berubah. Cek lagi daftarnya.";
 }
 
@@ -81,5 +82,5 @@ export async function undoPayment(
   paymentId: string,
 ): Promise<undefined> {
   await queries.deletePayment(groupId, paymentId);
-  revalidatePath(`/g/${groupId}`);
+  revalidatePath(groupPath(groupId));
 }

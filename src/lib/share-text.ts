@@ -12,14 +12,14 @@ type Summary = {
 export function shareText({ groupName, total, debts }: Summary, url: string) {
   const lines = [`*${groupName}*`];
   if (total === 0) {
-    lines.push("Catat pengeluaran bareng di sini:");
+    lines.push("Catat pengeluaran di sini:");
   } else {
     lines.push(`Total ${rupiah(total)}`, "");
     if (debts.length === 0) lines.push("Semua sudah lunas.");
     for (const { from, to, amount } of debts) {
-      lines.push(`${from} bayar ke ${to}: ${rupiah(amount)}`);
+      lines.push(`${from} bayar ${to} ${rupiah(amount)}`);
     }
-    lines.push("", "Rinciannya:");
+    lines.push("");
   }
   return [...lines, url].join("\n");
 }

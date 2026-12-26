@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useSyncExternalStore } from "react";
+import { groupPath } from "@/lib/group-link";
 import { addGroup, parseGroups, type RecentGroup } from "@/lib/recent-groups";
 
 // The list stays in this browser, so the server never knows who opened what.
@@ -45,7 +46,7 @@ export function RecentGroups() {
         {groups.map((group) => (
           <li key={group.id}>
             <Link
-              href={`/g/${group.id}`}
+              href={groupPath(group.id)}
               className="flex justify-between gap-4 py-3 font-semibold underline-offset-4 hover:underline"
             >
               {group.name}

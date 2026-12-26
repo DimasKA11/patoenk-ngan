@@ -108,6 +108,8 @@ Bagian lama di `expense_shares` dihapus dulu, lalu diganti yang baru. Itu lebih 
 | `rupiah(amount)` | `150000` menjadi `Rp 150.000` | Semua tampilan jumlah |
 | `thousands(amount)` | `150000` menjadi `150.000`, untuk kolom isian | `ExpenseForm` |
 | `shareText(summary, url)` | Menyusun pesan WhatsApp | `ShareButtons` |
+| `groupPath(groupId)` | Alamat halaman grup yang pendek, misalnya `/g/c6e217fa639e` | `actions.ts`, halaman grup dan edit, `RecentGroups` |
+| `idRange(link)` | Kebalikannya: ID terkecil dan terbesar yang cocok dengan link itu | `getGroup` |
 | `parseGroups(text)` | Membaca daftar grup dari browser. Data rusak dianggap kosong | `RememberGroup`, `RecentGroups` |
 | `addGroup(groups, group)` | Menaruh grup di urutan teratas tanpa dobel, maksimal 20 | `RememberGroup` |
 
@@ -133,7 +135,7 @@ Semua fungsi di sini adalah Server Action: ditulis seperti fungsi biasa, dipangg
 
 | Fungsi | Buat apa | Hasil |
 |---|---|---|
-| `getGroup(groupId, connection?)` | Mengambil semua isi halaman grup, termasuk hitungan utang | Data grup, atau `undefined` |
+| `getGroup(link, connection?)` | Mengambil semua isi halaman grup, termasuk hitungan utang | Data grup, atau `undefined` |
 | `insertGroup(input)` | Menyimpan grup dan anggotanya sekaligus | ID grup baru, atau `undefined` kalau batas hariannya habis |
 | `lockGroup(tx, groupId)` | Membuat perubahan lain di grup yang sama menunggu giliran | - |
 | `insertMember(groupId, name)` | Menambah satu anggota | `"saved"`, `"duplicate"`, atau `"full"` |
@@ -144,13 +146,14 @@ Semua fungsi di sini adalah Server Action: ditulis seperti fungsi biasa, dipangg
 
 - **Kenapa `transaction`?** Beberapa perubahan harus berhasil semua atau batal semua. Tanpa itu, bisa ada pengeluaran yang tersimpan tanpa daftar siapa yang ikut.
 - **Kenapa `groupId` selalu ikut dicek saat menghapus?** Supaya orang tidak bisa menghapus data grup lain lewat link grupnya sendiri.
-- **Kenapa ID dicek dengan `z.uuid()` dulu?** Postgres memberi error untuk teks yang bukan UUID. Dengan dicek dulu, link yang salah ketik menampilkan halaman "tidak ditemukan".
+- **Kenapa link dicek dengan `idRange` dulu?** Postgres memberi error untuk teks yang bukan UUID. Dengan dicek dulu, link yang salah ketik menampilkan halaman "tidak ditemukan".
+- **Kenapa link cuma 12 huruf dan angka?** Supaya pendek waktu dibagikan. Itu bagian depan ID grup, jadi tidak perlu kolom baru: `getGroup` mencari ID yang depannya sama. Link lama yang panjang tetap bisa dibuka, lalu dialihkan ke yang pendek.
 
 ### [`src/db/schema.ts`](../src/db/schema.ts): bentuk tabel
 
 | Tabel | Isi |
 |---|---|
-| `groups` | Grup. ID-nya sekaligus jadi link |
+| `groups` | Grup. 12 huruf dan angka pertama ID-nya jadi link |
 | `members` | Anggota. Nama tidak boleh sama dalam satu grup |
 | `expenses` | Pengeluaran: untuk apa, berapa, siapa yang bayar |
 | `expenseShares` | Siapa yang ikut di satu pengeluaran, dan `weight`-nya |

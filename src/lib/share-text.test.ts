@@ -15,10 +15,9 @@ test("lists who pays whom", () => {
     `*Bali*
 Total Rp 900.000
 
-Sari bayar ke Dimas: Rp 240.000
-Budi bayar ke Dimas: Rp 60.000
+Sari bayar Dimas Rp 240.000
+Budi bayar Dimas Rp 60.000
 
-Rinciannya:
 ${url}`,
   );
 });
@@ -31,6 +30,6 @@ test("says so when everything is paid", () => {
 
 test("invites people to a group without expenses", () => {
   expect(text({ groupName: "Bali", total: 0, debts: [] }, url)).toBe(
-    `*Bali*\nCatat pengeluaran bareng di sini:\n${url}`,
+    `*Bali*\nCatat pengeluaran di sini:\n${url}`,
   );
 });
